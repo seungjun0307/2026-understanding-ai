@@ -31,10 +31,7 @@ class RushHour(SearchProblem):
         possible_actions = []
         size = self.BOARD_SIZE
         car_positions = self.find_car_positions(state)
-        trucks = [car for car in car_positions if len(car_positions[car]) == 3]
-        cars = [car for car in car_positions if len(car_positions[car]) != 3]
-        for car in trucks + cars:
-            positions = car_positions[car]
+        for car, positions in car_positions.items():
             first_row, first_col = positions[0]
             last_row, last_col = positions[-1]
             # 가로 차량은 행, 세로 차량은 열을 하나의 이동 줄로 본다.
@@ -82,9 +79,6 @@ class RushHour(SearchProblem):
         length = len(positions)
         exit_row = self.EXIT_ROW
         size = self.BOARD_SIZE
-        if top == bottom:
-            return []
-
         # 해당 차량이 있는 세로줄만 꺼낸다.
         column = [state[row * size + col] for row in range(size)]
         paths = []
@@ -120,7 +114,7 @@ class RushHour(SearchProblem):
             blocker_combinations = [previous | option for previous in blocker_combinations
                                     for option in options]
         # 추가 차량이 가장 적은 조합을 선택한다.
-        min_extra = min([len(cars) for cars in blocker_combinations])
+        min_extra = min(len(cars) for cars in blocker_combinations)
         return base_cost + min_extra
 # ---------------------------------------------------------------------
 
