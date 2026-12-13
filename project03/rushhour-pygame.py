@@ -69,8 +69,7 @@ class RushHour(SearchProblem):
         return ''.join(new_state)
 
     def is_goal(self, state):
-        exit_index = (self.EXIT_ROW + 1) * self.BOARD_SIZE - 1
-        return state[exit_index] == self.RED_CAR
+        return state[17] == 'A'
 
     def find_indirect_blocker_options(self, state, positions, required_cars):
         """출구 행을 벗어나기 위해 비워야 하는 차량을 방향별로 찾는다."""
