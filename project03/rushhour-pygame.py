@@ -106,8 +106,6 @@ class RushHour(SearchProblem):
         blocker_combinations = [set()]
         for car in direct_blockers:
             options = self.find_indirect_blocker_options(state, car_positions[car], required_cars)
-            if not options:
-                return base_cost
             if set() in options:
                 continue  # 추가 차량 없이 빠질 수 있는 방향이 있다.
             blocker_combinations = [previous | option for previous in blocker_combinations
